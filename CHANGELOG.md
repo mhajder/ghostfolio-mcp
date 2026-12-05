@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.0](https://github.com/mhajder/ghostfolio-mcp/compare/v1.9.0...v1.10.0) (2026-12-05)
+
+
+### 🚀 Features
+
+* **activities:** add update_account_balance option to create_activity ([#125](https://github.com/mhajder/ghostfolio-mcp/issues/125)) ([83abf32](https://github.com/mhajder/ghostfolio-mcp/commit/83abf32cdf4c63f993207897dda64f07a6fd647d))
+
 ## [1.9.0](https://github.com/mhajder/ghostfolio-mcp/compare/v1.8.2...v1.9.0) (2026-11-28)
 
 
