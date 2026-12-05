@@ -125,6 +125,16 @@ def register_activities_tools(mcp: FastMCP, config: GhostfolioConfig) -> None:
                 ),
             ),
         ] = None,
+        update_account_balance: Annotated[
+            bool | None,
+            Field(
+                default=None,
+                description=(
+                    "Optional: adjust the account's cash balance by this "
+                    "activity's value and fee."
+                ),
+            ),
+        ] = None,
     ) -> dict[str, Any]:
         """
         Create a single new transaction/activity.
@@ -144,6 +154,8 @@ def register_activities_tools(mcp: FastMCP, config: GhostfolioConfig) -> None:
             }
             if tags is not None:
                 activity_data["tags"] = tags
+            if update_account_balance is not None:
+                activity_data["updateAccountBalance"] = update_account_balance
             return await client.post("activities", data=activity_data)
 
     @mcp.tool(

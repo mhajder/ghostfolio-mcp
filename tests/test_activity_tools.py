@@ -85,6 +85,55 @@ async def test_create_activity_passes_through_tags(recorder):
 
 
 @pytest.mark.asyncio
+async def test_create_activity_omits_update_account_balance_when_not_provided(
+    recorder,
+):
+    mcp, requests, _responses = recorder
+
+    await call(
+        mcp,
+        "create_activity",
+        {
+            "type": "BUY",
+            "symbol": "VFIAX",
+            "date": "2026-09-28T00:00:00.000Z",
+            "quantity": 0.249,
+            "unit_price": 708.94,
+            "currency": "USD",
+            "data_source": "YAHOO",
+            "account_id": "acc-1",
+        },
+    )
+
+    body = json.loads(requests[0].content)
+    assert "updateAccountBalance" not in body
+
+
+@pytest.mark.asyncio
+async def test_create_activity_passes_through_update_account_balance(recorder):
+    mcp, requests, _responses = recorder
+
+    await call(
+        mcp,
+        "create_activity",
+        {
+            "type": "BUY",
+            "symbol": "VFIAX",
+            "date": "2026-09-28T00:00:00.000Z",
+            "quantity": 0.249,
+            "unit_price": 708.94,
+            "currency": "USD",
+            "data_source": "YAHOO",
+            "account_id": "acc-1",
+            "update_account_balance": True,
+        },
+    )
+
+    body = json.loads(requests[0].content)
+    assert body["updateAccountBalance"] is True
+
+
+@pytest.mark.asyncio
 async def test_update_activity_backfills_required_fields_from_current_activity(
     recorder,
 ):
