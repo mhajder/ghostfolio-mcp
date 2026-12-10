@@ -72,26 +72,58 @@ except Exception as e:
 
 auth_provider = build_auth_provider(TRANSPORT_CONFIG)
 
+# The instructions deliberately name no tool that READ_ONLY_MODE or
+# GHOSTFOLIO_DISABLED_TAGS can withhold, and promise no write. The client
+# already sends the model the tools it can call; a second, static list here
+# contradicts that one whenever tools are hidden, and a model trusts a list of
+# capabilities over a caveat in front of it.
+_READ_ONLY_NOTICE = (
+    "## This server is running in READ-ONLY mode\n"
+    "It cannot change anything in Ghostfolio, whatever the user confirms: no "
+    "write tool is registered. Changes must be made by an operator outside "
+    "this server.\n\n"
+)
+
+_INSTRUCTIONS = (
+    "This MCP server exposes tools for a Ghostfolio instance, for personal finance "
+    "and portfolio tracking.\n\n"
+    "Its tools cover accounts and their balance history (the series that drives an "
+    "account's cash figure elsewhere), activities and transactions (e.g. BUY, SELL, "
+    "DIVIDEND, INTEREST, FEE, LIABILITY), the user's watchlist, portfolio analytics "
+    "(details, allocations, holdings, performance charts and benchmark comparisons), "
+    "market data and symbols across data sources (YAHOO, COINGECKO, MANUAL) with "
+    "historical prices, asset profiles, historical exchange rates for multi-currency "
+    "portfolio reporting, full portfolio exports and structured dividend "
+    "transactions for import. The server configuration decides which of them you "
+    "can call: your tool list is the authority, not this description.\n\n"
+    "Guidelines:\n"
+    "- Tools that look data up for a single day (exchange rates, historical prices, "
+    "benchmark comparison start dates) take dates as 'YYYY-MM-DD'."
+)
+
+_WRITE_GUIDANCE = (
+    "\n\nChanging data:\n"
+    "- When adding/updating data, ensure ISO-8601 formatting is used for dates "
+    "(e.g., 'YYYY-MM-DDTHH:MM:SS.sssZ' or 'YYYY-MM-DD').\n"
+    "- Profile metadata updates and custom price entries are only supported for the "
+    "'MANUAL' data source.\n"
+    "- Entries written to an account's balance history directly change the cash "
+    "figure shown for that account elsewhere."
+)
+
+
+def _build_instructions() -> str:
+    """Assemble the server instructions for the configuration actually in force."""
+    if GHOSTFOLIO_CONFIG.read_only_mode:
+        return _READ_ONLY_NOTICE + _INSTRUCTIONS
+    return _INSTRUCTIONS + _WRITE_GUIDANCE
+
+
 # Initialize FastMCP server
 mcp = FastMCP(
     name="Ghostfolio MCP Server",
     version=__version__,
-    instructions=(
-        "You are an assistant with access to the Ghostfolio MCP Server, exposing tools to "
-        "interact with a Ghostfolio instance for personal finance and portfolio tracking.\n\n"
-        "Available Capabilities:\n"
-        "1. Accounts & Cash: Retrieve, create, update, and delete accounts. You can transfer cash balances between accounts "
-        "and manage entries in an account's balance history directly (the series that drives its cash figure elsewhere).\n"
-        "2. Activities & Transactions: Add, retrieve, update, and delete activities (e.g. BUY, SELL, DIVIDEND, INTEREST, FEE, LIABILITY).\n"
-        "3. Watchlist: Manage symbols tracked by the user on their watchlist.\n"
-        "4. Portfolio Analytics: Access details, allocations, holdings, performance charts, and benchmark comparisons.\n"
-        "5. Market Data & Symbols: Look up ticker symbols across data sources (YAHOO, COINGECKO, MANUAL) and get historical prices. "
-        "Note: Profile metadata updates and custom price entries are only supported for the 'MANUAL' data source.\n"
-        "6. Exchange Rates: Get historical currency conversion rates for multi-currency portfolio reporting.\n"
-        "7. Exports & Imports: Run full portfolio backups or fetch structured dividend transactions for import.\n\n"
-        "Guidelines:\n"
-        "- When adding/updating data, ensure ISO-8601 formatting is used for dates (e.g., 'YYYY-MM-DDTHH:MM:SS.sssZ' or 'YYYY-MM-DD')."
-    ),
+    instructions=_build_instructions(),
     auth=auth_provider,
 )
 

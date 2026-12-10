@@ -9,6 +9,7 @@ see them.
 import importlib
 import importlib.metadata
 import logging
+import re
 import sys
 from unittest.mock import MagicMock
 
@@ -170,6 +171,43 @@ async def test_tool_search_replaces_the_tool_list(
     assert search._max_results == 7
     assert await tool_names(server) == {"search_tools", "call_tool"}
     assert f"strategy={strategy}, max_results=7" in caplog.text
+
+
+@pytest.mark.parametrize(
+    "env",
+    [
+        {"READ_ONLY_MODE": "true"},
+        {"GHOSTFOLIO_DISABLED_TAGS": "portfolio,symbol,import"},
+        {"GHOSTFOLIO_DISABLED_TAGS": "account,watchlist"},
+    ],
+)
+@pytest.mark.asyncio
+async def test_instructions_name_no_withheld_tool(load_server, env):
+    """A model offers a write it cannot call when the instructions list it."""
+    every_tool = await tool_names(load_server())
+    server = load_server(**env)
+    withheld = every_tool - await tool_names(server)
+    words = set(re.findall(r"\w+", server.mcp.instructions))
+
+    assert withheld
+    assert not withheld & words
+
+
+def test_read_only_instructions_state_the_limit_as_fact(load_server):
+    server = load_server(register_tools=False, READ_ONLY_MODE="true")
+    words = {w.lower() for w in re.findall(r"\w+", server.mcp.instructions)}
+
+    assert "whatever the user confirms" in " ".join(server.mcp.instructions.split())
+    assert "Changing data:" not in server.mcp.instructions
+    # The old text promised to "create, update, and delete accounts".
+    assert not {"add", "create", "update", "delete", "transfer", "manage"} & words
+
+
+def test_write_guidance_only_when_writes_are_possible(load_server):
+    server = load_server(register_tools=False)
+
+    assert "READ-ONLY" not in server.mcp.instructions
+    assert "Changing data:" in server.mcp.instructions
 
 
 def test_rate_limiting_adds_middleware(load_server):
