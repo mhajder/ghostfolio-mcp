@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.10.0](https://github.com/mhajder/ghostfolio-mcp/compare/v1.9.0...v1.10.0) (2026-12-10)
+
+
+### 🚀 Features
+
+* **activities:** add update_account_balance option to create_activity ([#125](https://github.com/mhajder/ghostfolio-mcp/issues/125)) ([83abf32](https://github.com/mhajder/ghostfolio-mcp/commit/83abf32cdf4c63f993207897dda64f07a6fd647d))
+
+
+### 📦 Build
+
+* **deps:** bump astral-sh/uv ([#123](https://github.com/mhajder/ghostfolio-mcp/issues/123)) ([a438bbc](https://github.com/mhajder/ghostfolio-mcp/commit/a438bbc57497c5f8dc1222b6445c9160765efe53))
+* **deps:** bump the uv-dependencies group across 1 directory with 3 updates ([#129](https://github.com/mhajder/ghostfolio-mcp/issues/129)) ([e309bb1](https://github.com/mhajder/ghostfolio-mcp/commit/e309bb1cb5f09e02c55ce11157e22b3dcb46287b))
+
 ## [1.9.0](https://github.com/mhajder/ghostfolio-mcp/compare/v1.8.2...v1.9.0) (2026-11-28)
 
 
