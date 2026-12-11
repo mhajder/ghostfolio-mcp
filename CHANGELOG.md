@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.1](https://github.com/mhajder/ghostfolio-mcp/compare/v1.10.0...v1.10.1) (2026-12-11)
+
+
+### 🐛 Bug Fixes
+
+* **server:** stop listing tools in the MCP instructions ([1ce1e15](https://github.com/mhajder/ghostfolio-mcp/commit/1ce1e15cea3764d99dedffe71b353e99f64cb388))
+
 ## [1.10.0](https://github.com/mhajder/ghostfolio-mcp/compare/v1.9.0...v1.10.0) (2026-12-10)
 
 
