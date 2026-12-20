@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.10.1](https://github.com/mhajder/ghostfolio-mcp/compare/v1.10.0...v1.10.1) (2026-12-20)
+
+
+### 🐛 Bug Fixes
+
+* **server:** stop listing tools in the MCP instructions ([1ce1e15](https://github.com/mhajder/ghostfolio-mcp/commit/1ce1e15cea3764d99dedffe71b353e99f64cb388))
+
+
+### 📦 Build
+
+* **deps:** bump the docker group across 1 directory with 2 updates ([#137](https://github.com/mhajder/ghostfolio-mcp/issues/137)) ([c238de9](https://github.com/mhajder/ghostfolio-mcp/commit/c238de9575edb4db1e7e6767ec1a7d5c36907f54))
+* **deps:** update dependencies ([acc968f](https://github.com/mhajder/ghostfolio-mcp/commit/acc968f7ac458bb193ec788548bbbfb9f1277305))
+* require Python 3.12 or newer ([d77bb66](https://github.com/mhajder/ghostfolio-mcp/commit/d77bb66ee1917d6fbb02644e8e2989b62a6dfbc5))
+
 ## [1.10.0](https://github.com/mhajder/ghostfolio-mcp/compare/v1.9.0...v1.10.0) (2026-12-10)
 
 
