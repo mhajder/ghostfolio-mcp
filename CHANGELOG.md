@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.2](https://github.com/mhajder/ghostfolio-mcp/compare/v1.10.1...v1.10.2) (2026-12-22)
+
+
+### 🐛 Bug Fixes
+
+* **tools:** use the current Ghostfolio market data endpoint and options ([cc8fa30](https://github.com/mhajder/ghostfolio-mcp/commit/cc8fa30550796e8ade929fe97f34a77fdee54c18)), refs [#138](https://github.com/mhajder/ghostfolio-mcp/issues/138)
+
 ## [1.10.1](https://github.com/mhajder/ghostfolio-mcp/compare/v1.10.0...v1.10.1) (2026-12-20)
 
 
