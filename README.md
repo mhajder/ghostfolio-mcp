@@ -56,7 +56,7 @@ Ghostfolio MCP Server is a Python-based Model Context Protocol (MCP) server desi
 ### Prerequisites
 
 - Python 3.12 to 3.15
-- Access to a Ghostfolio instance
+- Access to a Ghostfolio instance (version 3.13.0 or newer)
 - Valid Ghostfolio API token
 
 ### Quick Install from PyPI
@@ -350,7 +350,7 @@ Sentry is completely optional. If you don't set `SENTRY_DSN`, the server will ru
 
 ### Market Data & Symbol Tools
 
-- `get_market_data_for_asset`: Get market data for a specific asset
+- `get_market_data_for_asset`: Get the stored market data and profile details of a specific asset (requires Ghostfolio 3.13.0 or newer; non-admin users can only read custom assets they own)
 - `add_market_data_points`: Add one or more market data points for an asset (typically a `MANUAL` data source — Ghostfolio rejects writes for auto-fetched sources)
 - `get_symbol_data`: Get symbol data for a specific asset from a data source
 - `get_historical_data`: Get historical data for a specific symbol on a specific date

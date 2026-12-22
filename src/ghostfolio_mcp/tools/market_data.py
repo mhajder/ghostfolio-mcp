@@ -36,21 +36,24 @@ def register_market_data_tools(mcp: FastMCP, config: GhostfolioConfig) -> None:
         ],
     ) -> dict[str, Any]:
         """
-        Get market data for a specific asset.
+        Get the stored market data and profile details of a specific asset.
 
-        Retrieves current market data for a specific symbol including price,
-        volume, market cap, and other relevant market information.
+        Retrieves every historical market price Ghostfolio has stored for the
+        symbol, together with its asset profile. Requires Ghostfolio 3.13.0 or
+        newer. Non-admin users can only read custom assets they own; Ghostfolio
+        answers HTTP 403 or 404 for any other asset.
 
         Args:
             data_source: Data source (e.g., 'YAHOO', 'COINGECKO', 'MANUAL')
             symbol: Symbol/ticker of the asset
 
         Returns:
-            Dictionary containing market data for the specified symbol
+            Dictionary containing 'marketData' (date and marketPrice entries) and
+            'assetProfile' for the specified symbol
         """
         async with get_ghostfolio_client(config) as client:
             return await client.get(
-                f"market-data/{quote_path_segment(data_source)}"
+                f"asset-profiles/{quote_path_segment(data_source)}"
                 f"/{quote_path_segment(symbol)}"
             )
 

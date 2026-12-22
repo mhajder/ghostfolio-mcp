@@ -60,7 +60,7 @@ def register_benchmarks_tools(mcp: FastMCP, config: GhostfolioConfig) -> None:
             str,
             Field(
                 default="max",
-                description="Time range. Options: 1d, 1w, 1m, 3m, 6m, 1y, 2y, 5y, max",
+                description="Time range. Options: 1d, wtd, mtd, ytd, 1y, 5y, max, or a calendar year such as 2024",
             ),
         ] = "max",
         accounts: Annotated[

@@ -41,7 +41,7 @@ def raw_paths(requests: list[httpx2.Request]) -> list[str]:
         (
             "get_market_data_for_asset",
             {"data_source": "MANUAL", "symbol": "A#B"},
-            "/api/v1/market-data/MANUAL/A%23B",
+            "/api/v1/asset-profiles/MANUAL/A%23B",
         ),
         (
             "get_position",

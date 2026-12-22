@@ -163,7 +163,7 @@ class GhostfolioClient:
         # Path-specific trailing slash logic because Ghostfolio's NestJS is inconsistent
         if method.upper() == "GET":
             # These paths specifically do NOT want a trailing slash
-            no_slash_paths = ["/market-data/", "/portfolio/holding/", "/symbol/"]
+            no_slash_paths = ["/asset-profiles/", "/portfolio/holding/", "/symbol/"]
             needs_slash = True
             for nsp in no_slash_paths:
                 if f"/{api_version}{nsp}" in url_path or url_path.startswith(

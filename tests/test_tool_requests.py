@@ -38,9 +38,9 @@ from tests.helpers import call
         ),
         (
             "get_investments",
-            {"group_by": "quarter", "date_range": "2y"},
+            {"group_by": "year", "date_range": "5y"},
             "/api/v1/portfolio/investments/",
-            {"range": "2y", "groupBy": "quarter"},
+            {"range": "5y", "groupBy": "year"},
         ),
         # Performance lives under the v2 API.
         (

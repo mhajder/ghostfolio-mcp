@@ -49,14 +49,14 @@ def register_portfolio_tools(mcp: FastMCP, config: GhostfolioConfig) -> None:
             str,
             Field(
                 default="month",
-                description="Grouping period for dividend data. Options: day, week, month, quarter, year",
+                description="Grouping period for dividend data. Options: month, year",
             ),
         ] = "month",
         date_range: Annotated[
             str,
             Field(
                 default="max",
-                description="Time range for dividend data. Options: 1d, 1w, 1m, 3m, 6m, 1y, 2y, 5y, max",
+                description="Time range for dividend data. Options: 1d, wtd, mtd, ytd, 1y, 5y, max, or a calendar year such as 2024",
             ),
         ] = "max",
     ) -> dict[str, Any]:
@@ -67,8 +67,8 @@ def register_portfolio_tools(mcp: FastMCP, config: GhostfolioConfig) -> None:
         showing dividend payments, yield, and income patterns over time.
 
         Args:
-            group_by: Grouping period: day, week, month, quarter, year
-            date_range: Time range for dividend data. Options: 1d, 1w, 1m, 3m, 6m, 1y, 2y, 5y, max
+            group_by: Grouping period: month, year
+            date_range: Time range for dividend data. Options: 1d, wtd, mtd, ytd, 1y, 5y, max, or a calendar year such as 2024
 
         Returns:
             Dictionary containing dividend data grouped by the specified period
@@ -92,7 +92,7 @@ def register_portfolio_tools(mcp: FastMCP, config: GhostfolioConfig) -> None:
             str,
             Field(
                 default="max",
-                description="Time range for holdings data. Options: 1d, 1w, 1m, 3m, 6m, 1y, 2y, 5y, max",
+                description="Time range for holdings data. Options: 1d, wtd, mtd, ytd, 1y, 5y, max, or a calendar year such as 2024",
             ),
         ] = "max",
     ) -> dict[str, Any]:
@@ -103,7 +103,7 @@ def register_portfolio_tools(mcp: FastMCP, config: GhostfolioConfig) -> None:
         and asset breakdowns for the specified time period.
 
         Args:
-            date_range: Time range for holdings data. Options: 1d, 1w, 1m, 3m, 6m, 1y, 2y, 5y, max
+            date_range: Time range for holdings data. Options: 1d, wtd, mtd, ytd, 1y, 5y, max, or a calendar year such as 2024
 
         Returns:
             Dictionary containing holdings, accounts, allocations, and range data
@@ -124,14 +124,14 @@ def register_portfolio_tools(mcp: FastMCP, config: GhostfolioConfig) -> None:
             str,
             Field(
                 default="month",
-                description="Grouping period for investment data. Options: day, week, month, quarter, year",
+                description="Grouping period for investment data. Options: month, year",
             ),
         ] = "month",
         date_range: Annotated[
             str,
             Field(
                 default="max",
-                description="Time range for investment data. Options: 1d, 1w, 1m, 3m, 6m, 1y, 2y, 5y, max",
+                description="Time range for investment data. Options: 1d, wtd, mtd, ytd, 1y, 5y, max, or a calendar year such as 2024",
             ),
         ] = "max",
     ) -> dict[str, Any]:
@@ -142,8 +142,8 @@ def register_portfolio_tools(mcp: FastMCP, config: GhostfolioConfig) -> None:
         showing cash flows, contributions, and investment patterns over time.
 
         Args:
-            group_by: Grouping period: day, week, month, quarter, year
-            date_range: Time range for investment data. Options: 1d, 1w, 1m, 3m, 6m, 1y, 2y, 5y, max
+            group_by: Grouping period: month, year
+            date_range: Time range for investment data. Options: 1d, wtd, mtd, ytd, 1y, 5y, max, or a calendar year such as 2024
 
         Returns:
             Dictionary containing investment data grouped by the specified period
@@ -167,7 +167,7 @@ def register_portfolio_tools(mcp: FastMCP, config: GhostfolioConfig) -> None:
             str,
             Field(
                 default="max",
-                description="Time range for performance data. Options: 1d, 1w, 1m, 3m, 6m, 1y, 2y, 5y, max",
+                description="Time range for performance data. Options: 1d, wtd, mtd, ytd, 1y, 5y, max, or a calendar year such as 2024",
             ),
         ] = "max",
     ) -> dict[str, Any]:
@@ -178,7 +178,7 @@ def register_portfolio_tools(mcp: FastMCP, config: GhostfolioConfig) -> None:
         returns, benchmarks, and performance comparisons over the specified time period.
 
         Args:
-            date_range: Time range for performance data. Options: 1d, 1w, 1m, 3m, 6m, 1y, 2y, 5y, max
+            date_range: Time range for performance data. Options: 1d, wtd, mtd, ytd, 1y, 5y, max, or a calendar year such as 2024
 
         Returns:
             Dictionary containing performance metrics, returns, benchmarks, and range data
